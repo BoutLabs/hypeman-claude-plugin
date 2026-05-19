@@ -1,0 +1,118 @@
+# Brand voice — {{project_name}}
+
+Captured: {{captured_date}} · Paths used: {{paths_used}}
+
+This file is the source of truth for the brand's voice. The copywriter
+reads it on every campaign; the brand-reviewer enforces it. Update it
+deliberately — voice drift is real and expensive.
+
+When new content ships that should be canonical, re-run `/voice-define`
+to ground the file against real artifacts instead of stated intent.
+
+## Posture
+
+{{posture_paragraph}}
+
+## Cadence
+
+{{cadence_notes}}
+
+<!-- Path B fills this with real stats:
+- Average sentence length: <n> words (range: <min>–<max>)
+- Paragraph length: <typical> sentences
+- Section length: <typical> paragraphs
+-->
+
+## Vocabulary
+
+### House words (use freely)
+
+<!-- Words that recur naturally in your existing content (Path B) or that
+the brand explicitly wants to lean on (Path A/C). Each with a one-line
+note on why it fits. -->
+
+- {{house_word_1}}: {{house_word_1_why}}
+
+### Aspirational anchors
+
+<!-- From Path C. Each named brand with what specifically we're borrowing,
+plus links to the source pieces we sampled. -->
+
+- {{anchor_brand_1}}: {{anchor_brand_1_what_we_borrow}}
+    - Sources: {{anchor_brand_1_sources}}
+
+### do_not_say
+
+<!-- Mirrored into marketing.brand.do_not_say in the manifest. The
+copywriter never uses these; brand-reviewer blocks if they appear. -->
+
+- {{banned_word_1}}: {{banned_word_1_why}}
+
+## Stylistic moves
+
+<!-- The recurring formal choices that make the voice recognizable. Each
+with a usage note and an example from a real piece. -->
+
+- **Em-dashes over parentheticals** — softer, more conversational. Example
+  from [source](url): "<quoted line with the move in action>"
+- {{move_2}}: {{move_2_when}}. Example: {{move_2_example}}
+
+## Hook patterns
+
+<!-- How openings work, per channel where relevant. -->
+
+### Blog
+
+{{blog_hook_pattern}}
+
+### X / Twitter
+
+{{x_hook_pattern}}
+
+### LinkedIn
+
+{{linkedin_hook_pattern}}
+
+### Email
+
+{{email_hook_pattern}}
+
+## CTA patterns
+
+<!-- How closings work — what action we ask for and how we frame it. -->
+
+{{cta_pattern_notes}}
+
+## Positive exemplars
+
+<!-- Pieces that exemplify the voice. New copywriter runs should read these,
+not just the rules. -->
+
+- [{{exemplar_1_title}}]({{exemplar_1_path}}) — {{exemplar_1_why_canonical}}
+
+## Negative exemplars (what we're NOT)
+
+<!-- Things we explicitly don't want to sound like. Real examples help. -->
+
+- {{negative_1_description}} — {{negative_1_example_note}}
+
+## Notes for the copywriter
+
+<!-- Plain-English directives an agent reads at runtime. Concrete,
+actionable, no abstractions. -->
+
+- {{copywriter_note_1}}
+- {{copywriter_note_2}}
+
+## Notes for the brand-reviewer
+
+<!-- The specific things brand-reviewer should flag on this project,
+beyond the default checklist. -->
+
+- {{reviewer_note_1}}
+
+---
+
+*Last grounded against shipped content: {{last_grounded_date}}. Re-run
+`/voice-define` when 5–10 new campaigns have shipped, or when the brand
+consciously evolves.*

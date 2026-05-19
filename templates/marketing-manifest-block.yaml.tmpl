@@ -1,0 +1,76 @@
+# Hypeman appends this block to .claude/project.yaml.
+# Cornerman owns project / stack / tracker / github / paths / product / features.
+# Hypeman owns marketing.
+#
+# Schema version: 1   (must match hypeman's plugin manifest)
+
+marketing:
+  profile: "{{profile}}"                       # dev-tool | early-stage-saas | consumer-app | b2b-enterprise | personal-brand | custom
+
+  brand:
+    name: "{{brand_name}}"
+    voice_file: "marketing/VOICE.md"
+    style_file: "marketing/STYLE.md"
+    do_not_say: []                             # populated by /voice-define
+    house_examples: []                         # paths or URLs to canonical brand exemplars
+
+  audiences:
+    path: "marketing/icps/"
+    primary: "{{primary_icp_file}}"            # e.g., "marketing/icps/vp-eng.md"
+
+  channels:
+    enabled: {{enabled_channels}}              # e.g., [x, linkedin, blog, email]
+    # Per-channel config. Only fill in the blocks that match `enabled`.
+    #
+    # x:
+    #   handle: "@boutlabs"
+    #   account_id_env: "X_ACCOUNT_ID"
+    #   token_env: "X_BEARER_TOKEN"
+    #   approval_required: true
+    #
+    # linkedin:
+    #   page_id: ""
+    #   token_env: "LINKEDIN_TOKEN"
+    #   approval_required: true
+    #
+    # blog:
+    #   backend: "nextjs-mdx"                  # nextjs-mdx | astro | jekyll | hugo | substack | ghost | wordpress | markdown
+    #   path: "content/posts/"
+    #   requires_pr: true                      # ship through cornerman's PR pipeline if installed
+    #
+    # email:
+    #   backend: "buttondown"                  # buttondown | resend | mailchimp | substack
+    #   list_id_env: "EMAIL_LIST_ID"
+    #   token_env: "EMAIL_TOKEN"
+
+  analytics:
+    backends: []                               # ga4 | plausible | native — v0.1 reads from metrics.json, doesn't query APIs
+    # plausible:
+    #   site_id: ""
+    #   token_env: "PLAUSIBLE_TOKEN"
+    # ga4:
+    #   property_id: ""
+    #   service_account_env: "GA4_SERVICE_ACCOUNT_JSON"
+
+  goals:
+    primary_metric: "{{primary_metric}}"       # what success looks like in the timeframe
+    secondary: []
+    timeframe: "{{goal_timeframe}}"            # e.g., "90-day"
+
+  publish_policy:
+    auto_publish: false                        # strong recommendation: keep false; distributor only acts on explicit approval
+    require_brand_review: true                 # brand-reviewer must clear before distributor runs
+    require_legal_check_when:                  # topics that block until a `<!-- legal-cleared -->` marker is added
+      - pricing
+      - claims
+      - security
+
+  paths:
+    campaigns: "marketing/campaigns/"
+    playbook: "marketing/PLAYBOOK.md"
+    competitors: "marketing/competitors.md"
+    examples: "marketing/examples/"
+
+  # Hypeman-specific knobs
+  hypeman:
+    passive_version_check: true                # match cornerman's pattern

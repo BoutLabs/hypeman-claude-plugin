@@ -1,0 +1,13 @@
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local development scratch
+/.scratch/
+/tmp/
+
+# Telemetry output (when developing against this repo as its own project)
+/.claude/loop-events.jsonl
+/.claude/worktrees/

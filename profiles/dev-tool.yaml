@@ -1,0 +1,108 @@
+key: dev-tool
+display_name: Developer tool
+description: Engineering-led brand. Engineering blog primary, HN + X dev community + Reddit (r/programming, language-specific subs), GitHub README + docs as marketing surface. Code-first hooks always beat abstract benefit claims.
+
+# Files whose presence indicates this profile is a likely fit. Any match
+# triggers detection in /bootstrap-marketing.
+detect_files:
+  - "package.json"                # JS/TS dev tool likely
+  - "Cargo.toml"                  # Rust dev tool
+  - "go.mod"                      # Go dev tool
+  - "pyproject.toml"              # Python tool / library
+  - "docs/"                       # likely has technical docs
+  - "examples/"                   # ships examples → dev-tool signal
+
+# Default channel mix for the profile. Bootstrap-marketing offers these
+# as the enabled set; the user can add or remove during setup.
+default_channels:
+  - blog
+  - x
+  - hn          # one-off announcement-style; not a sustained channel
+  - reddit      # language-specific subs; tone differs per sub
+  - github      # README + repo as marketing surface
+
+# Posting cadence baseline (entries are starting points; playbook tunes them per project)
+cadence_baseline:
+  blog: "1 long-form / month, plus changelog posts per release"
+  x: "3–5 posts / week, threads for substantive content"
+  linkedin: "1 post / week if enabled — narrative-first, no code blocks"
+  email: "1 / month — release recap + one ungated piece of writing"
+  hn: "only when there's genuine news — over-posting reads as marketing spam"
+
+# Profile capabilities — what's possible on this profile.
+capabilities:
+  long_form_blog: true
+  code_hooks: true
+  hn_submission: true
+  reddit_engagement: true
+  podcast_appearances: true        # under-used by most dev tools; high-ROI when audience overlap is real
+  conference_talks: true
+  changelog_as_marketing: true
+  open_source_as_marketing: true
+
+# Voice baseline. /voice-define overrides this with the project's specifics;
+# this is the starting point if the user picks Path A and doesn't yet have
+# anchors or examples.
+voice_baseline:
+  posture: "Honest, specific, slightly contrarian. Show the work. Numbers in headlines."
+  reading_level: "Specialist — assume the audience writes code for a living"
+  formality: "Lowercase starts okay; sentence case headlines; em-dashes over parentheticals"
+  cadence: "Short opening, dense middle, punchline close. Vary sentence length aggressively"
+  emoji_policy: "None"
+  do_not_say_starter:
+    - "revolutionary"
+    - "leverage"
+    - "synergy"
+    - "best-in-class"
+    - "world-class"
+    - "game-changer"
+    - "delight"
+    - "unlock"          # contested — fine in product copy, banned in marketing prose
+    - "10x"
+
+# Hooks baked in so agents don't re-derive them every run.
+agent_hints:
+  - "Lead with code or a demo, never an abstract benefit statement. Show the diff, paste the curl, run the trace"
+  - "Numbers in the first sentence. '200ms', '40% smaller', '8 lines of code' — concrete beats adjective every time"
+  - "Honesty as positioning. Naming what doesn't work / what we got wrong is more trust-building than another launch post"
+  - "Don't apologize for length. Long-form is the dev-tool advantage; Twitter shorts are atomized pieces of the blog post, not the goal"
+  - "HN is a one-shot channel. Save it for genuine news — a major release, a real benchmark, a controversial-but-defensible take. Posting marketing-fluff burns the channel"
+  - "Reddit is per-sub. r/rust is different from r/programming is different from r/golang. Match the sub's tone or get downvoted"
+  - "README is the first marketing surface. If it doesn't sell in the first 60 seconds, the rest of the funnel can't recover"
+  - "Comparison posts work if they're fair. Strawmanning a competitor is the fastest way to lose dev-tool credibility — even if the competitor is genuinely worse"
+  - "Performance claims need reproducible benchmarks. 'We're faster' without a method note is a liability, not a feature"
+
+# Known gotchas — patterns that bite dev-tool brands specifically.
+known_gotchas:
+  - id: friday-afternoon-publishing
+    when_applicable: "Scheduling posts on a regular cadence"
+    issue: "Dev audiences check X/HN on weekends and Sunday/Monday mornings, not Friday afternoons. Publishing Fri PM means your post is dead by the time the audience opens the app"
+    fix: "Default publish time for dev-tool brands: Tue–Thu 9–11am ET, or Sunday evening / Monday morning for the weekend-reader cohort"
+  - id: engagement-bait-thread-format
+    when_applicable: "X thread copywriting"
+    issue: "Templated 'thread, here's everything I learned about X 🧵👇 1/' openings read as engagement-farming and tank credibility with technical audiences"
+    fix: "Open with substance — the code, the number, the claim. Tweet 1 should be a standalone hook, not a 'here comes a thread' announcement"
+  - id: linkedin-link-in-body
+    when_applicable: "LinkedIn posts"
+    issue: "LinkedIn algorithmically deprioritizes posts with outbound links in the body. Putting the link in the post body cuts reach by 40–60%"
+    fix: "Link goes in the first comment. Post body ends with '↓ link in the comments' or a Q-style hook that drives engagement before the link"
+  - id: hn-self-promotion-blowback
+    when_applicable: "HN submissions of your own content"
+    issue: "HN audience reads self-promotion suspiciously. A 'Show HN' that's actually a marketing post gets flagged; a 'Show HN' that genuinely invites feedback works"
+    fix: "Submit only when you genuinely want feedback / discussion. Title should be the substantive claim, not the product name. Don't sock-puppet upvotes — the HN moderators detect it and shadow-ban accounts"
+  - id: github-readme-as-throwaway
+    when_applicable: "Project has a README that hasn't been touched since `git init`"
+    issue: "The README is the first thing every potential user reads, and most dev-tool READMEs bury the lede under setup instructions. The 'why this exists / why it's better' should be above 'how to install'"
+    fix: "Structure: one-line description → 60-second sell (3 bullets of differentiation) → code example → install. Setup instructions go below the fold"
+  - id: changelog-as-changelog
+    when_applicable: "Release announcement copy"
+    issue: "Changelogs that are literally `- added X, fixed Y, updated Z` are wasted real estate. Each release is a marketing opportunity for the most-engaged segment of your audience (existing users) — make it readable"
+    fix: "Changelog entries are 1–2 sentences of context + the bullet. The bullets that matter get pulled into the blog post; the rest stay in the file"
+
+# Profile-specific brand-reviewer rules. brand-reviewer adds these on top
+# of the default checklist for any campaign filed under this profile.
+extra_review_rules:
+  - "Any performance claim must cite a reproducible benchmark or be blocked"
+  - "Any comparison to another tool must be fair (acknowledge their strengths) or be blocked"
+  - "Engagement-bait thread openings ('here's everything I learned 🧵') are quarantined"
+  - "Empty changelog-style release notes (just bullets, no context) are a suggestion-level flag"

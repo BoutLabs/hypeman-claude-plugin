@@ -1,0 +1,21 @@
+{
+  "name": "hypeman",
+  "version": "0.1.0",
+  "description": "Bout Labs' marketing & promotion plugin — the team telling your story. Signal-driven campaign loop, brand-voice review, and a self-improving playbook that lives next to your code.",
+  "author": {
+    "name": "Bout Labs",
+    "email": "support@boutlabs.com"
+  },
+  "homepage": "https://github.com/BoutLabs/hypeman-claude-plugin",
+  "repository": "https://github.com/BoutLabs/hypeman-claude-plugin",
+  "license": "proprietary",
+  "keywords": [
+    "bout-labs",
+    "internal",
+    "marketing",
+    "promotion",
+    "content",
+    "brand-voice",
+    "agent-loop"
+  ]
+}

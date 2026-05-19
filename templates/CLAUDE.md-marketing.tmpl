@@ -1,0 +1,50 @@
+<!-- hypeman:campaign-loop:start v=1 -->
+## Marketing & promotion (hypeman)
+
+This repo has hypeman installed. The marketing manifest lives in
+`.claude/project.yaml#marketing`. Brand voice is at
+`{{voice_file}}`; ICPs are under `{{icps_path}}`.
+
+The campaign loop (v0.1 ships the first three steps):
+
+```
+signal-scout → audience-profiler → strategist → content-architect →
+copywriter → brand-reviewer → distributor → analyst → playbook-updater
+```
+
+To file a campaign brief from a signal:
+
+```
+/campaign-file <signal>
+```
+
+To draft content for a hand-off-ready brief: spawn `copywriter` directly
+in v0.1. v0.2 ships `/content-draft`.
+
+To re-ground the brand voice against shipped content:
+
+```
+/voice-define
+```
+
+The playbook lives at `{{playbook_path}}` — strategist and copywriter
+read it on every run; brand-reviewer enforces quarantined entries as
+blockers.
+
+**Publishing has high blast radius.** v0.1 defaults `auto_publish:
+false` and `require_brand_review: true`. Don't loosen these without a
+deliberate decision; an unsanctioned post is hard to retract.
+<!-- hypeman:campaign-loop:end -->
+
+<!-- hypeman:channel-policy:start v=1 -->
+## Channel policy
+
+{{channel_policy_paragraph}}
+
+Enabled channels: {{enabled_channels_list}}
+
+Tokens for publishing are read from env vars named in the manifest's
+`marketing.channels.<channel>.token_env`. Hypeman never asks for token
+*values* — only the env var names — to keep secrets out of the
+repo and out of agent transcripts.
+<!-- hypeman:channel-policy:end -->

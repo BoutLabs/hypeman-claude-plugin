@@ -1,0 +1,89 @@
+# Playbook — {{project_name}}
+
+What works, what doesn't, with provenance + half-life.
+
+This file is **written by `playbook-updater`** (v0.2+) after each
+campaign hits a measurement window. Strategist and copywriter read it on
+every run and bias toward proven patterns. Brand-reviewer reads it to
+catch quarantined approaches before they ship again.
+
+In v0.1, this file is empty — `playbook-updater` lands in v0.2. Until
+then, you can hand-author entries here using the schema below. They'll
+be honored by strategist + copywriter the same way.
+
+## Entry schema
+
+Each entry is a YAML block inside this file. Schema:
+
+```yaml
+- id: <kebab-case identifier — channel-persona-pattern-yyyymm>
+  learning: "<one-sentence claim, observable and falsifiable>"
+  evidence:
+    - campaign: <campaign slug>
+      <metric>: <value>
+      <metric>: <value>
+    - campaign: <campaign slug>
+      ...
+  confidence: low | medium | high
+  status: active | quarantined | expired
+  expires: <YYYY-MM-DD>           # auto-set to capture_date + 90 days
+  applies_to:
+    channel: <x | linkedin | blog | email | landing-page>
+    persona: <ICP slug — match a file in marketing/icps/>
+    format: <blog | x-thread | linkedin | email | landing-headline | demo-script>
+  source: <playbook-updater run_id, or "manual" for hand-authored>
+```
+
+Statuses:
+
+- **active** — copywriter + strategist actively bias toward this pattern
+- **quarantined** — brand-reviewer blocks if the draft uses this pattern;
+  set when a previously-active pattern starts underperforming and we want
+  to stop running it before a full retro confirms the reversal
+- **expired** — the entry passed its `expires` date without re-validation;
+  agents ignore it, but it stays here for archaeology
+
+## Active entries
+
+<!-- playbook-updater writes here -->
+
+## Quarantined entries
+
+<!-- patterns that previously worked but recent campaigns underperformed; the
+brand-reviewer treats these as blockers if the draft uses them -->
+
+## Expired entries
+
+<!-- patterns past their `expires` date; kept for historical reference -->
+
+---
+
+## How playbook entries get used
+
+**Strategist** reads active entries when drafting a brief. When a
+proven hook / format / cadence applies to the campaign's channel + persona,
+it gets cited inline:
+
+> Hook lean: (b), per `PLAYBOOK.md#hook-pattern-vp-eng-x-202604`
+
+**Copywriter** reads active entries when drafting. Same citation pattern
+in `<!-- copywriter:note -->` comments.
+
+**Brand-reviewer** reads quarantined entries on every review. If the
+draft uses a quarantined pattern, that's an automatic blocker — no judgment
+call required.
+
+**Playbook-updater** (v0.2) writes new entries after each campaign's
+measurement window closes. It also re-evaluates existing entries: a
+pattern that keeps performing gets `expires` extended; a pattern that
+starts underperforming gets quarantined; a pattern that hits its expiry
+without re-validation gets archived.
+
+## Half-life intuition
+
+The default 90-day expiry is calibrated for platform churn — algorithms,
+audience composition, and competing content shifts fast enough that a
+year-old pattern is probably wrong. For brand-fundamentals patterns
+(things like "Jesse's voice prefers em-dashes and lowercase starts"),
+that's voice scope, not playbook scope — put it in `VOICE.md` where it
+won't expire.
